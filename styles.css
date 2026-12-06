@@ -730,7 +730,8 @@ body { font-size: 16px; line-height: 1.65; }
   font-weight: 700;
   box-shadow: 0 3px 12px rgba(0,0,0,.12);
 }
-.country-flag img { width: 30px; height: 20px; display: block; object-fit: cover; box-shadow: 0 1px 3px rgba(0,0,0,.16); }
+.country-flag img,
+.country-flag svg { width: 30px; height: 20px; flex: 0 0 auto; display: block; object-fit: cover; box-shadow: 0 1px 3px rgba(0,0,0,.16); }
 
 .contests { padding-top: 85px; padding-bottom: 90px; }
 .contest-heading { margin-bottom: 35px; }
@@ -802,7 +803,8 @@ body { font-size: 16px; line-height: 1.65; }
 
 @media (max-width: 640px) {
   .country-flag { top: 8px; left: 8px; gap: 5px; padding: 6px 7px; font-size: 10px; }
-  .country-flag img { width: 25px; height: 17px; }
+  .country-flag img,
+  .country-flag svg { width: 25px; height: 17px; }
   .contests { padding-top: 65px; padding-bottom: 68px; }
   .contest-prizes { grid-template-columns: 1fr; gap: 11px; }
   .contest-prize { min-height: 210px; padding: 22px; }
