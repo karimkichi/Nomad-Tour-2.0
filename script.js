@@ -1047,3 +1047,26 @@ const requestedTour = tours.find((tour) =>
   tour.id === requestedTourId && (!requestedCountry || tour.country === requestedCountry)
 );
 if (requestedTour) renderProgram(requestedTour);
+
+const revealTargets = document.querySelectorAll(
+  ".trust-strip, .country-guide .section-heading, .country-grid > *, " +
+  ".destinations .section-heading, .catalog-toolbar, .catalog-summary, .tour-grid, " +
+  ".planner, .community-heading, .community-layout, .quote-band, .testimonials, " +
+  ".contests, .why-us, .closing-cta"
+);
+const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if ("IntersectionObserver" in window && !reducedMotionPreference.matches) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+
+  revealTargets.forEach((element) => {
+    element.classList.add("scroll-reveal");
+    revealObserver.observe(element);
+  });
+}
